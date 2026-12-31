@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.4] - 2027-01-01
 
 ### Added
 
@@ -13,7 +13,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Bump github.com/charmbracelet/bubbletea from 1.3.10 to 1.3.11
 - Bump github.com/charmbracelet/bubbletea from 1.3.4 to 1.3.5
+- Bump github.com/charmbracelet/bubbletea from 1.3.5 to 1.3.6
+- Bump github.com/charmbracelet/bubbletea from 1.3.6 to 1.3.8
+- Bump github.com/charmbracelet/bubbletea from 1.3.8 to 1.3.9
+- Bump github.com/charmbracelet/bubbletea from 1.3.9 to 1.3.10
+- Bump github.com/stretchr/testify from 1.10.0 to 1.11.0
+- Bump github.com/stretchr/testify from 1.11.0 to 1.11.1
+- Bump github.com/stretchr/testify from 1.11.1 to 1.12.0
+- Bump github.com/stretchr/testify from 1.12.0 to 1.12.1
+- Bump golang.org/x/text
+- Clarify persistence timing and add periodic sync timeout
 - Configure Github permissions for build workflow
 - Enable more revive linting rules
 - Extract keyboard bindings diagram to a separate file and add a Makefile
@@ -220,7 +231,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove unused "text" field in buffer lines
 - Remove unused var Screen
 
-[unreleased]: https://github.com/xanni/jotty/compare/v0.5.3...HEAD
+[0.5.4]: https://github.com/xanni/jotty/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/xanni/jotty/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/xanni/jotty/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/xanni/jotty/compare/v0.5.0...v0.5.1

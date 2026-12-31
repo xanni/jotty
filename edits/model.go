@@ -10,7 +10,10 @@ import (
 	ps "github.com/xanni/jotty/permascroll"
 )
 
-const syncDelay = 10 * time.Second
+const (
+	idleDelay   = time.Second      // Inactivity period before persisting pending input
+	syncTimeout = 10 * time.Second // Maximum time between persistence during continuous input
+)
 
 var dispatch = map[tea.KeyType]func(){
 	tea.KeyEsc: _help,
@@ -45,7 +48,10 @@ var (
 	sx, sy                       int    // screen dimensions
 )
 
-type model struct{ timer *time.Timer }
+type model struct {
+	timer    *time.Timer // Idle timer, reset on each key
+	maxTimer *time.Timer // Periodic timeout, never reset on keys
+}
 
 var m model
 
@@ -70,13 +76,19 @@ func _quit() { SetMode(ConfirmQuit, i18n.Text["confirm"]) }
 // True if the window is sufficiently large.
 func isSizeOK() bool { return sx > margin && sy > 2 }
 
+func sync() {
+	if err := ps.SyncPermascroll(); err != nil {
+		log.Printf("%+v", err)
+	}
+}
+
 func Run(version, path string) {
 	name, exportPath = "Jotty "+version, path
 
-	m.timer = time.AfterFunc(syncDelay, func() {
-		if err := ps.SyncPermascroll(); err != nil {
-			log.Printf("%+v", err)
-		}
+	m.timer = time.AfterFunc(idleDelay, sync)
+	m.maxTimer = time.AfterFunc(syncTimeout, func() {
+		sync()
+		m.maxTimer.Reset(syncTimeout)
 	})
 
 	p := tea.NewProgram(m, tea.WithAltScreen())
@@ -85,6 +97,7 @@ func Run(version, path string) {
 	}
 
 	m.timer.Stop()
+	m.maxTimer.Stop()
 }
 
 func (m model) Init() tea.Cmd {
@@ -92,7 +105,7 @@ func (m model) Init() tea.Cmd {
 }
 
 func (m model) acceptKey(msg tea.KeyMsg) {
-	m.timer.Reset(syncDelay)
+	m.timer.Reset(idleDelay)
 	if f, ok := dispatch[msg.Type]; ok {
 		f()
 	} else if msg.Type == tea.KeyRunes && !msg.Alt {
@@ -113,7 +126,7 @@ func (m model) cutsKey(key tea.KeyMsg) {
 		InsertCut()
 	case tea.KeyRunes:
 		if !key.Alt {
-			m.timer.Reset(syncDelay)
+			m.timer.Reset(idleDelay)
 			ClearMode()
 			InsertRunes(key.Runes)
 		}

@@ -54,7 +54,12 @@ default to `jotty.jot` if not provided, or you can use the options `-help` or
 
 ## Basic principles
 
-All text input is permanently persisted immediately.
+All text input is permanently persisted without requiring an explicit save.
+Keystrokes are coalesced rather than each being recorded as a separate action:
+pending changes are written to the permascroll after a pause in user activity,
+with a timeout so that they are also persisted periodically even during
+continuous input.  Actions that need a committed version (such as undo, cut or
+exchange), and normal exit, flush any pending changes first.
 
 There is no separate "save" operation, only "export" which allows the current
 edit buffer or a selected region of it to be output as a normal linear UTF-8
@@ -68,8 +73,9 @@ interface for blind users.
 
 Printable character keys (alphanumeric and symbols) always represent themselves
 and are not used for editing.  Typing printable characters will always commence
-text entry and append to the permascroll.  All editing functions are performed
-entirely with the editing keys and/or control characters.
+text entry, with the keystrokes coalesced into an operation appended to the
+permascroll.  All editing functions are performed entirely with the editing keys
+and/or control characters.
 
 The permascroll is append-only.  Earlier data is never deleted or rewritten.
 Undo and redo are not only "unlimited" all the way to the oldest and newest
@@ -348,8 +354,8 @@ limited number or duration of entries.
 ![Keyboard bindings](keybindings.png)
 
 The `^S` binding is not used both because it can signify XOFF ("stop
-transmission") and also because it conventionally repesents "Save" which is not
-required in Jotty since all actions are immmediately persisted.  The `Ins`,
+transmission") and also because it conventionally represents "Save" which is not
+required in Jotty since changes are persisted automatically.  The `Ins`,
 `Del`, `Home`, `End`, `PgUp` and `PgDn` keys all have alternate alphabetic
 bindings because it may be more convenient than the placement of those functions
 on some keyboards.

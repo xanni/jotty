@@ -1,4 +1,7 @@
+.cache/
+.config/
 dist/
+go/
 jotty
 jotty.jot
 jotty.txt

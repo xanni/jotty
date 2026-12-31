@@ -16,6 +16,7 @@ func setupModel(t *testing.T) *tt.TestModel {
 	setupTest()
 	sx = 0
 	m.timer = time.NewTimer(time.Minute)
+	m.maxTimer = time.NewTimer(time.Minute)
 	tm := tt.NewTestModel(t, m, tt.WithInitialTermSize(15, 3))
 	tt.WaitFor(t, tm.Output(), func(bts []byte) bool { return bytes.Contains(bts, []byte("@0/0")) })
 
